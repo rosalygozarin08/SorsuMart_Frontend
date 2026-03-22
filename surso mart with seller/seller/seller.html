@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Seller Panel</h2>
+        <button onclick="showPage('dashboard', event)" class="active">Dashboard</button>
+        <button onclick="showPage('products', event)">Products</button>
+        <button onclick="showPage('orders', event)">Orders</button>
+        <button onclick="showPage('profile', event)">Profile</button>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h2 id="title">Dashboard</h2>
+            <span>Seller</span>
+        </div>
+
+        <div class="content">
+
+            <div id="dashboard" class="page">
+                <div class="cards">
+                    <div class="card">
+                        <h4>Products</h4>
+                        <p id="totalProducts">0</p>
+                    </div>
+                    <div class="card">
+                        <h4>Orders</h4>
+                        <p id="totalOrders">0</p>
+                    </div>
+                    <div class="card">
+                        <h4>Earnings</h4>
+                        <p>₱5,200</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="products" class="page hidden">
+                <h3>Manage Products</h3>
+                <button id="openAddModal" class="btn" onclick="openAddModal()">
+                    <i class="fa-solid fa-plus"></i> Add New Product
+                </button>
+
+                <h3>Product List</h3>
+                <div class="grid" id="productList"></div>
+
+                <!-- Add Product Modal -->
+                <div id="addProductModal" class="modal hidden">
+                    <div class="modal-overlay" onclick="closeAddModal()"></div>
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>Add New Product</h3>
+                            <button class="close-btn" onclick="closeAddModal()">&times;</button>
+                        </div>
+                        <form id="productForm">
+                            <div class="form-group">
+                                <label>Product Name *</label>
+                                <input type="text" id="pname" placeholder="Enter product name" required>
+                                <span class="error" id="nameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Price (₱) *</label>
+                                <input type="number" id="pprice" min="0" step="0.01" placeholder="0.00" required>
+                                <span class="error" id="priceError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="pdesc" placeholder="Product description" rows="3"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Product Image *</label>
+                                <input type="file" id="pimage" accept="image/*" required>
+                                <img id="imagePreview" class="image-preview hidden" alt="Preview">
+                                <span class="error" id="imageError"></span>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn secondary" onclick="closeAddModal()">Cancel</button>
+                                <button type="submit" class="btn">Add Product</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="orders" class="page hidden">
+                <h3>Orders</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderList"></tbody>
+                </table>
+            </div>
+
+            <div id="profile" class="page hidden">
+                <h3>Profile</h3>
+                <div class="card">
+                    <p><b>Shop:</b> SorSU Mart</p>
+                    <p><b>Email:</b> seller@email.com</p>
+                    <p><b>Contact:</b> 09123456789</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

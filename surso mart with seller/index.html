@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SorSU Mart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <i class="fa-solid purchasers-basket"></i>
+                <span class="brand-name">SorSU Mart</span>
+            </div>
+
+            <nav class="main-nav">
+                <a href="#">All Products</a>
+                <a href="#">Categories</a>
+                <a href="#">Deals</a>
+            </nav>
+
+            <div class="nav-right">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search products or stores...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <div class="nav-icons">
+                    <i class="fa-regular fa-heart"></i>
+                    <div class="cart-icon-wrapper">
+                        <i class="fa-solid fa-cart-shopping" id="cart-icon"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                    <div class="orders-icon-wrapper">
+                        <i class="fa-solid fa-clipboard-list" id="orders-icon"></i>
+                        <span class="orders-count" id="orders-count">0</span>
+                    </div>
+                    <button class="login-btn">Login</button>
+                    <a href="seller/seller.html" target="_blank" class="seller-btn" title="Seller Center">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to SorSU Mart</h1>
+            <p>Discover delicious, student-made food products. Your one-stop shop for campus cravings.</p>
+            <button class="shop-btn">Shop Now</button>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Category Filter Section -->
+        <div class="category-section">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="category-filter" id="category-filter">
+                <button class="category-btn active" data-category="all">
+                    <i class="fa-solid fa-th-large"></i>
+                    <span>All Products</span>
+                </button>
+            </div>
+        </div>
+
+        <h2 class="section-title">Featured Products</h2>
+        <div class="product-grid" id="product-grid"></div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-overlay" id="cart-overlay"></div>
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-cart" id="close-cart"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="cart-info">
+                <span id="cart-total-items">0 items</span>
+                <span class="cart-limit">Max 30 pcs</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p style="text-align: center; color: #999; padding: 40px;">Your cart is empty</p>
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">₱0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="cart-total">₱0.00</span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div class="orders-modal" id="orders-modal">
+        <div class="orders-overlay" id="orders-overlay"></div>
+        <div class="orders-panel">
+            <div class="orders-header">
+                <h2>My Orders</h2>
+                <button class="close-orders" id="close-orders"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="orders-list" id="orders-list">
+                <p style="text-align: center; color: #999; padding: 40px;">No orders yet. Start shopping!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="order-details-modal" id="order-details-modal">
+        <div class="order-details-overlay" id="order-details-overlay"></div>
+        <div class="order-details-panel">
+            <div class="order-details-header">
+                <h2 id="order-details-title">Order #123</h2>
+                <button class="close-details" id="close-details"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div class="order-details-content">
+                <div class="order-status-section">
+                    <span class="status-label">Status:</span>
+                    <span class="status-badge" id="details-status">Pending</span>
+                </div>
+                <div class="order-items-section" id="details-items"></div>
+                <div class="order-total-section">
+                    <span>Total: <strong id="details-total">₱0.00</strong></span>
+                </div>
+                <div class="order-timeline-section">
+                    <h4>Order Timeline</h4>
+                    <div class="timeline" id="details-timeline"></div>
+                </div>
+                <div class="pickup-instructions">
+                    <h4>Pickup Instructions</h4>
+                    <p>Ready orders can be picked up at Seller Center during business hours.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h3 class="brand-name">SorSU Mart</h3>
+                <p>Your one-stop shop for quality student-made food products.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-links">
+                <h4>Categories</h4>
+                <a href="#">Meals</a>
+                <a href="#">Desserts</a>
+                <a href="#">Snacks</a>
+            </div>
+            <div class="newsletter">
+                <h4>Newsletter</h4>
+                <p>Stay up to date with our latest deals.</p>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Your email">
+                    <button>Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
